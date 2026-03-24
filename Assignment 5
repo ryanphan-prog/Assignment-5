@@ -1,0 +1,54 @@
+import java.util.Scanner;
+
+public class PositiveNegativeAverage {
+    public static void main(String[] args) {
+
+        // STEP 2
+        Scanner input = new Scanner(System.in);
+
+        // STEP 3
+        int positiveCount = 0;
+        int negativeCount = 0;
+        int total = 0;
+
+        // STEP 4
+        System.out.print("Enter an integer (0 to quit): ");
+        int num = input.nextInt();
+
+        // STEP 5
+        while (num != 0) {
+
+            // STEP 6
+            if (num > 0) {
+                positiveCount++;
+            } else if (num < 0) {
+                negativeCount++;
+            }
+
+            // STEP 7
+            total += num;
+
+            // STEP 8
+            System.out.print("Enter an integer (0 to quit): ");
+            num = input.nextInt();
+        }
+
+        // STEP 9
+        int count = positiveCount + negativeCount;
+
+        // STEP 10
+        if (count == 0) {
+            System.out.println("No numbers were entered.");
+        } else {
+            System.out.println("Positive numbers: " + positiveCount);
+            System.out.println("Negative numbers: " + negativeCount);
+            System.out.println("Total: " + total);
+
+            double average = (double) total / count;
+            System.out.println("Average: " + average);
+        }
+
+        // STEP 11
+        input.close();
+    }
+}
